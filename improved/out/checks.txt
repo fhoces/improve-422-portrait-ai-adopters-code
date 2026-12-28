@@ -1,0 +1,52 @@
+PASS	T1a EU Accommodation & Food: share equals the separate computation	ours=0.0558938869215801	reference=0.055893886921580316
+PASS	T1a EU Administrative & Real Estate: share equals the separate computation	ours=0.0795480286801867	reference=0.07954802868018666
+PASS	T1a EU Construction: share equals the separate computation	ours=0.0555628371812104	reference=0.05556283718121058
+PASS	T1a EU Information & Communication: share equals the separate computation	ours=0.3696435987772414	reference=0.36964359877724273
+PASS	T1a EU Manufacturing & Utilities: share equals the separate computation	ours=0.0905101187778689	reference=0.09051011877786891
+PASS	T1a EU Professional & Scientific Activities: share equals the separate computation	ours=0.2645472003396412	reference=0.2645472003396402
+PASS	T1a EU Transport & Storage: share equals the separate computation	ours=0.0672574970712054	reference=0.06725749707120511
+PASS	T1a EU Wholesale & Retail: share equals the separate computation	ours=0.0740195390273457	reference=0.07401953902734568
+PASS	T1a EU: no sector beyond the separate computation	ours=0	reference=0
+PASS	T1b EU Accommodation & Food: within 0.040 of the population share	ours=0.0558938869215801	reference=0.0307692307692307
+PASS	T1b EU Administrative & Real Estate: within 0.057 of the population share	ours=0.0795480286801867	reference=0.0643623361144219
+PASS	T1b EU Construction: within 0.047 of the population share	ours=0.0555628371812104	reference=0.0414269275028768
+PASS	T1b EU Information & Communication: within 0.112 of the population share	ours=0.3696435987772414	reference=0.3919962555581558
+PASS	T1b EU Manufacturing & Utilities: within 0.065 of the population share	ours=0.0905101187778689	reference=0.0832171083217108
+PASS	T1b EU Professional & Scientific Activities: within 0.095 of the population share	ours=0.2645472003396412	reference=0.2371110078959591
+PASS	T1b EU Wholesale & Retail: within 0.057 of the population share	ours=0.0740195390273457	reference=0.0657197881559942
+PASS	T1b EU Transport & Storage: within 0.052 of the population share	ours=0.0672574970712054	reference=0.0568897178829564
+PASS	T6/T7 EU: AI coefficient equals statsmodels	ours=0.0793884054107171	reference=0.07938840541071499
+PASS	T6 EU: AI standard error equals statsmodels HC1	ours=0.0366535687362875	reference=0.036653568736286474
+PASS	T8 EU: panel labelled (weighted)	ours=EU 2020 (weighted)	reference=(weighted)
+PASS	T1a DE Administrative & Real Estate: share equals the separate computation	ours=0.0739130434782608	reference=0.07391304347826087
+PASS	T1a DE Information & Communication: share equals the separate computation	ours=0.3378995433789954	reference=0.3378995433789954
+PASS	T1a DE Manufacturing & Utilities: share equals the separate computation	ours=0.0958333333333333	reference=0.09583333333333334
+PASS	T1a DE Professional & Scientific Activities: share equals the separate computation	ours=0.2307692307692307	reference=0.23076923076923078
+PASS	T1a DE Transport & Storage: share equals the separate computation	ours=0.0557768924302788	reference=0.055776892430278883
+PASS	T1a DE Wholesale & Retail: share equals the separate computation	ours=0.0856031128404669	reference=0.08560311284046693
+PASS	T1a DE: no sector beyond the separate computation	ours=0	reference=0
+PASS	T6/T7 DE: AI coefficient equals statsmodels	ours=0.1269641129253082	reference=0.12696411292530332
+PASS	T6 DE: AI standard error equals statsmodels HC1	ours=0.047139447288225	reference=0.04713944728822499
+PASS	T6 DE: AI coefficient within 3 SE of the premium built in (0.15)	ours=0.1269641129253082	reference=0.15
+PASS	T8 DE: panel labelled (unweighted)	ours=DE 2018 (unweighted)	reference=(unweighted)
+PASS	T1a KR Accommodation & Food: share equals the separate computation	ours=nan	reference=None
+PASS	T1a KR Administrative & Real Estate: share equals the separate computation	ours=0.0801282051282051	reference=0.08012820512820513
+PASS	T1a KR Construction: share equals the separate computation	ours=0.0787671232876712	reference=0.07876712328767123
+PASS	T1a KR Information & Communication: share equals the separate computation	ours=0.6028938906752411	reference=0.6028938906752411
+PASS	T1a KR Manufacturing & Utilities: share equals the separate computation	ours=0.16	reference=0.16
+PASS	T1a KR Professional & Scientific Activities: share equals the separate computation	ours=0.3757763975155279	reference=0.37577639751552794
+PASS	T1a KR Transport & Storage: share equals the separate computation	ours=0.0826709062003179	reference=0.08267090620031796
+PASS	T1a KR Wholesale & Retail: share equals the separate computation	ours=0.0853413654618474	reference=0.0853413654618474
+PASS	T1a KR: no sector beyond the separate computation	ours=0	reference=0
+PASS	T6/T7 KR: AI coefficient equals statsmodels	ours=0.132507269917891	reference=0.13250726991785844
+PASS	T6 KR: AI standard error equals statsmodels HC1	ours=0.0232638945398369	reference=0.02326389453983714
+PASS	T8 KR: panel labelled (unweighted)	ours=KR 2019 (unweighted)	reference=(unweighted)
+PASS	T8 KR Accommodation & Food (2 firms): blank	ours=nan	reference=blank
+== 44 of 44 checks passed on the unchanged code
+PASS	planted error caught: T2 micro firms kept (18 checks fail, first: T1a EU Accommodation & Food: share equals the separate computation)
+PASS	planted error caught: T3 weights ignored in the shares (10 checks fail, first: T1a EU Accommodation & Food: share equals the separate computation)
+PASS	planted error caught: T4a 951 left out of Information & Communication (3 checks fail, first: T1a EU Information & Communication: share equals the separate computation)
+PASS	planted error caught: T4b 68 put with Professional (6 checks fail, first: T1a EU Administrative & Real Estate: share equals the separate computation)
+PASS	planted error caught: T5 blank AI items read as 0 (18 checks fail, first: T1a EU Accommodation & Food: share equals the separate computation)
+PASS	planted error caught: T7 regression without weights (2 checks fail, first: T6/T7 EU: AI coefficient equals statsmodels)
+PASS	planted error caught: T8 no suppression (the meta step stopped)

@@ -1,0 +1,2 @@
+file	source	date	sha256
+sector_map.tsv	Table A B.5 "TIC" sectoral classification, page 86 of the paper (https://doi.org/10.1787/0fb79bb9-en), read from the PDF by code/sector_map_from_paper.py (until the second check: typed as printed; same bytes)	2026-12-28	f04e8596b004c3216bdbc9f1fc33d313b29fb0de0a6e002040fd024dd6f37d71

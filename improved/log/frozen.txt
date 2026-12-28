@@ -1,0 +1,72 @@
+Frozen note, study 422: "A portrait of AI adopters across countries: Firm characteristics, assets' complementarities and
+productivity", Calvino and Fontanelli, OECD Science, Technology and Industry Working Paper 2023/02, DOI 10.1787/0fb79bb9-en.
+Clock (date, as printed): Mon Dec 28 15:10:41 PST 2026
+
+Route: key data private, method described. Code of ours, written from the paper, tested on
+made-up files only. Level aimed at: 4, mark "our code, never run on the authors' data". No match against a printed number is possible
+or claimed: the inputs are confidential firm surveys in each country.
+
+Search for the authors' program (step 1, 10 requests, 28 December 2026): gh search repos "AI diffuse", aidiffuse, "ai-diffuse OECD",
+"Calvino Fontanelli" (no relevant hit); gh search code "AI diffuse" (none relevant); gh repo list OECD (50 repositories, none about
+AI diffuse, firm microdata or Stata); a DataCite search (no candidate); one web search (copies of the paper, VoxEU column,
+slides; no code); the OECD page of the 2026 follow-up "Digital technology diffusion in the age of AI" refused automated access (403) and
+was not read. The program is not public as far as these show.
+
+Main output (from the census reading of the paper): Figure 3, share of AI users by broad sector, one panel per country (pages 32 and 33). Values only in the
+image. Runner-up built too: Table A A.3, baseline productivity regression, the AI coefficient per country (page 51; Figure 8).
+What I had seen of results before writing this: the census reading's eye readings of Figure 3 (ICT tallest in 9 of 10 panels) and the AI row of
+Table A A.3 (0.338 Belgium ... 0.0383 Switzerland). None of these is used anywhere in code or tests.
+
+The chain as the paper describes it (Section 3.2, Box 2, pages 23 to 26; Table A B.3 to B.5, pages 81 to 86):
+ 1. Country run (inside each statistical office): firm-level file with employment, turnover, sector (ISIC Rev.4 / NACE Rev.2 code),
+    year, binary technology use, age, and weights when present.
+ 2. Keep firms with 10 or more persons employed (Box 2 p.25; Table A B.3 note "*micro firms (<10 employees) are excluded").
+ 3. AI user = 1 if the firm answers yes to any of the AI items of its survey (Table A B.4: a firm that selects any one of the listed AI options); Japan: machine learning as the proxy (p.23).
+ 4. Broad sectors by Table A B.5 (p.86), typed into inputs/sector_map.tsv with the page.
+ 5. Share of AI users by broad sector, weighted where weights exist (8 countries), unweighted for Germany and Korea (Table A B.3).
+ 6. Cells not reported for confidentiality or small size (Figure 3 notes): threshold not stated.
+ 7. Productivity: log(turnover / employment), deflated (Box 2); OLS of log productivity on AI, size-class, age-class, 2-digit sector and
+    year fixed effects, weighted where weights exist, robust standard errors (Figure 8 notes; endnote 52, p.64).
+ 8. Meta step at the OECD: the country outputs are collected, checked and assembled into one cross-country figure or table. The
+    paper pools nothing across countries; each panel is one country.
+
+Choices the paper leaves open, option chosen, why (each a switch in code/settings.json):
+ a. min_employees = 10 (stated). Employment counted as persons employed.
+ b. AI item blanks: a firm with every AI item blank is dropped from the denominator; one "yes" makes it a user even if other items are
+    blank; otherwise 0. Not stated; the ICT survey treats AI as a filtered yes/no block.
+ c. Weights: "survey" (the survey's weight column) where the country has one; "none" otherwise. A third option "register": post-
+    stratification weights = register count / sample count by 2-digit sector x size class, because Box 2 says the program computes
+    weights from a business register when none is given, without saying how. Default: survey or none as in Table A B.3.
+ d. Suppression: a cell is blanked if it holds fewer than 3 firms (switch min_cell_firms). Not stated. 3 is the common minimum of
+    national statistical offices. A second switch min_cell_users (default 0) for a rule on users.
+ e. Sector code: the 2-digit ISIC/NACE code; 951 (repair of computers) needs 3 digits, so the sector column is read as a 4-digit
+    code. Codes outside Table A B.5 go to "Other" and are not shown.
+ f. Year: the latest wave of the country (Figure 3 titles: one year a panel, Japan 2017-2019 as one wave). Switch "years".
+ g. Size classes: 10-19, 20-49, 50-249, 250+ (Box 2). Age classes: <6, 6-10, 11+, missing as its own class (Box 2).
+ h. Deflation: a deflator file by 2-digit sector and year if given, else none (cancels in logs with sector x year effects only if
+    effects are interacted; with separate sector and year effects it does not fully cancel). Default: none, named.
+ i. Robust standard errors: HC1 (Stata's ", robust"), since the program runs in Stata (Box 2).
+ j. Firms with turnover <= 0 or missing are dropped from the regression only.
+
+Tests on made-up files (test/), which must pass on our code and fail on planted errors:
+ T1 weighted share by sector equals a separate brute-force computation in the test, and recovers the population share used to make the
+    file within sampling error (the made-up population is known).
+ T2 planted error: micro firms kept -> the check of T1 fails.
+ T3 planted error: weights ignored in a weighted country -> fails (the made-up sample over-samples large firms, which use AI more).
+ T4 planted error: 951 left out of Information & Communication, or 68 put with Professional -> fails.
+ T5 planted error: blank AI items read as 0 -> fails.
+ T6 productivity: AI coefficient recovers the premium built into the made-up file (0.15) within 3 standard errors; standard error equals
+    statsmodels' HC1 to 6 digits.
+ T7 planted error: weights dropped in the regression of a weighted country -> AI coefficient check fails (the premium in the file
+    differs by size class and the sample over-samples large firms).
+ T8 meta step: a cell under the threshold is blank in the cross-country table; a country file flagged unweighted is labelled so.
+
+Made-up files: three countries shaped as Table A B.3 describes: "EU" (ICT survey: 10+ employees, weights, seven AI items with blanks,
+2020), "DE" (innovation-panel style: firms from 5 employees, no weights, one AI question, 2018), "KR" (establishments 50+ and small
+traders, no weights, one AI question, 2019). Sizes about 4000, 3000 and 5000 rows.
+
+Added Mon Dec 28 15:15:27 PST 2026 (after the first test run): the switch "deflate" has only the option "none"; deflation by a
+file was listed in choice h and is not built. The option "register" of choice c is built and not tested on a made-up register.
+
+Note added when the repository was filed (second check, 28 December 2026): internal tool names were replaced by plain words.
+The sector groups of Table A B.5 are now read from the paper's PDF by code, not typed (same result).

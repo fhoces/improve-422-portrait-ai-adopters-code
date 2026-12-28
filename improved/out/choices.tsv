@@ -1,0 +1,17 @@
+switch	default	options	stated_in_paper	place_in_paper
+min_employees	10		true	Box 2, page 25; Table A B.3 note, page 82: micro firms (<10) excluded
+ai_all_blank	drop	drop zero	false	Table A B.4, pages 83 to 85: AI use = any listed item; blanks not stated
+ai_any_yes_with_blanks	user	user drop	false	Table A B.4: 'selection of any of the following'
+weights_default	as_country	as_country none register	in part	Table A B.3, page 81 (weighted yes or no by country); Box 2, page 25 (weights computed from a register when none is given, method not stated)
+min_cell_firms	3		false	Figure 3 notes, page 33: cells unavailable for confidentiality or small size; threshold not stated
+min_cell_users	0		false	same as min_cell_firms
+size_classes	[10, 20, 50, 250]		true	Box 2, page 25: 10-19, 20-49, 50-249, 250+
+age_classes	[0, 6, 11]		true	Box 2, page 25: <6, 6-10, 11+, and missing as its own class
+sector_fe_digits	2		true	Figure 8 notes, page 50: 2-digit sector fixed effects
+deflate	none	none	in part	Box 2, page 25: deflation and PPP adjustment; deflators not named; not built here
+robust_se	HC1		in part	Figure 8 notes: robust standard errors; the program runs in Stata (Box 2), whose robust option is HC1
+drop_nonpositive_turnover	true		false	not stated; log of turnover per worker needs turnover > 0
+sector_map	inputs/sector_map.tsv, written by code/sector_map_from_paper.py		yes	Table A B.5, page 86 (the authors' grouping of ISIC Rev.4 divisions, read from the PDF; codes read with 3 digits for 951)
+ai_items_and_weight_column	countries.tsv, one line a country		in part	Table A B.3 (weighted or not), Table A B.4 (AI items); the column names of each survey are not printed
+year_of_each_panel	countries.tsv column years		yes	Figure 3 panel titles, pages 32 and 33
+sector_codes_Japan_Korea	not built		no	Figure 3 notes: conversions from national classifications, table not printed

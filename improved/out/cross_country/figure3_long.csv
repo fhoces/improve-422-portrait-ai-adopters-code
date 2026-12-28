@@ -1,0 +1,23 @@
+panel,sector,n_firms,n_users,share,suppressed,rank
+EU 2020 (weighted),Accommodation & Food,441.0,28.0,0.0558938869215801,False,7.0
+EU 2020 (weighted),Administrative & Real Estate,445.0,40.0,0.0795480286801867,False,4.0
+EU 2020 (weighted),Construction,451.0,29.0,0.0555628371812104,False,8.0
+EU 2020 (weighted),Information & Communication,443.0,256.0,0.3696435987772414,False,1.0
+EU 2020 (weighted),Manufacturing & Utilities,464.0,65.0,0.0905101187778689,False,3.0
+EU 2020 (weighted),Professional & Scientific Activities,463.0,160.0,0.2645472003396412,False,2.0
+EU 2020 (weighted),Transport & Storage,463.0,40.0,0.0672574970712054,False,6.0
+EU 2020 (weighted),Wholesale & Retail,424.0,51.0,0.0740195390273457,False,5.0
+DE 2018 (unweighted),Administrative & Real Estate,230.0,17.0,0.0739130434782608,False,5.0
+DE 2018 (unweighted),Information & Communication,219.0,74.0,0.3378995433789954,False,1.0
+DE 2018 (unweighted),Manufacturing & Utilities,240.0,23.0,0.0958333333333333,False,3.0
+DE 2018 (unweighted),Professional & Scientific Activities,234.0,54.0,0.2307692307692307,False,2.0
+DE 2018 (unweighted),Transport & Storage,251.0,14.0,0.0557768924302788,False,6.0
+DE 2018 (unweighted),Wholesale & Retail,257.0,22.0,0.0856031128404669,False,4.0
+KR 2019 (unweighted),Accommodation & Food,,,,True,
+KR 2019 (unweighted),Administrative & Real Estate,624.0,50.0,0.0801282051282051,False,6.0
+KR 2019 (unweighted),Construction,584.0,46.0,0.0787671232876712,False,7.0
+KR 2019 (unweighted),Information & Communication,622.0,375.0,0.6028938906752411,False,1.0
+KR 2019 (unweighted),Manufacturing & Utilities,600.0,96.0,0.16,False,3.0
+KR 2019 (unweighted),Professional & Scientific Activities,644.0,242.0,0.3757763975155279,False,2.0
+KR 2019 (unweighted),Transport & Storage,629.0,52.0,0.0826709062003179,False,5.0
+KR 2019 (unweighted),Wholesale & Retail,996.0,85.0,0.0853413654618474,False,4.0

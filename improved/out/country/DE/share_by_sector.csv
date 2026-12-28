@@ -1,0 +1,7 @@
+sector,n_firms,n_users,share,suppressed
+Administrative & Real Estate,230.0,17.0,0.07391304347826087,False
+Information & Communication,219.0,74.0,0.3378995433789954,False
+Manufacturing & Utilities,240.0,23.0,0.09583333333333334,False
+Professional & Scientific Activities,234.0,54.0,0.23076923076923078,False
+Transport & Storage,251.0,14.0,0.055776892430278883,False
+Wholesale & Retail,257.0,22.0,0.08560311284046693,False

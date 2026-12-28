@@ -1,0 +1,30 @@
+{
+ "country": "DE",
+ "year": "2018",
+ "weighted": false,
+ "n_firms_10plus": 1749,
+ "n_ai_answered": 1685,
+ "settings": {
+  "min_employees": 10,
+  "ai_all_blank": "drop",
+  "ai_any_yes_with_blanks": "user",
+  "weights_default": "as_country",
+  "min_cell_firms": 3,
+  "min_cell_users": 0,
+  "size_classes": [
+   10,
+   20,
+   50,
+   250
+  ],
+  "age_classes": [
+   0,
+   6,
+   11
+  ],
+  "sector_fe_digits": 2,
+  "deflate": "none",
+  "robust_se": "HC1",
+  "drop_nonpositive_turnover": true
+ }
+}
