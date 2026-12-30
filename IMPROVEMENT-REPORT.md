@@ -5,8 +5,8 @@
 | Study | A portrait of AI adopters across countries: Firm characteristics, assets' complementarities and productivity |
 | Authors | Flavio Calvino and Luca Fontanelli, 2023 |
 | Version used | OECD Science, Technology and Industry Working Paper 2023/02, https://doi.org/10.1787/0fb79bb9-en |
-| Census score before | 3 of 7: code not published (the AI diffuse program, a common statistical code of the OECD, is named with no address); firm data confidential in each of the 11 countries |
-| Census score after | 4 of 7: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: code not published (the AI diffuse program, a common statistical code of the OECD, is named with no address); firm data confidential in each of the 11 countries |
+| Census score after | 3 of 6: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.49 dollars at API list prices: 1.91 for the searches, the code and its checks and 2.58 for the second check and this repository |
